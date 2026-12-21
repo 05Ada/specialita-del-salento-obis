@@ -1,0 +1,26 @@
+name: Import site
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        run: |
+          curl -L -o /tmp/site.zip "https://muse.ai/files/1396819840190570/1557690909668519/2u4uy4f6zixvxi8rq2mxh6hm/specialita-salento.zip"
+          mkdir -p /tmp/site && unzip -o /tmp/site.zip -d /tmp/site
+          echo "--- extracted ---"; find /tmp/site -maxdepth 3 | head -100
+      - name: Replace site files
+        run: |
+          SRC=$(dirname "$(find /tmp/site -name index.html | head -1)")
+          echo "SRC=$SRC"
+          git rm -r --quiet --ignore-unmatch css js immagini index.html contatti.html prodotti.html || true
+          cp -r "$SRC"/. .
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Aggiorna sito Specialita del Salento (freccina destra sopra chatbot sempre visibile)"
+          git push
