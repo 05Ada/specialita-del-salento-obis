@@ -16,3 +16,5 @@ footer{text-align:center;padding:38px 20px 120px;color:#607078}.powered{height:3
 .mobile-nav{display:none}
 @media(max-width:820px){nav.desk{display:none}.hero{min-height:500px}.herotxt{padding:30px 24px}.grid,.two{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr;padding:16px;gap:20px}.card{height:238px;padding:14px;gap:14px}.photo{flex-basis:104px;width:104px;height:104px}.card h3{font-size:20px}.desc{font-size:14px}.price{font-size:23px}.add{padding:11px 14px}
 .mobile-nav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;background:#17323b;border-radius:999px;padding:8px;justify-content:space-around}.mobile-nav a{color:#fff;font-weight:800;padding:10px 12px;border-radius:999px;font-size:14px}.mobile-nav a.active{background:#f4c542;color:#17323b}.chatbtn{bottom:92px}.backtop{bottom:160px;right:24px}}
+.back-top{left:18px!important;right:auto!important}
+.backtop{left:18px!important;right:auto!important;display:flex!important}

@@ -7,7 +7,7 @@ function stepper(i){const q=cart[i.id]||0;return q?`<span class="step"><button o
 function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();renderMenu(false);renderFeatured();renderOrder()}
 function card(i){return `<article class="card"><span class="photo"><img src="${i.img}" alt="${esc(i.name)}" loading="lazy"></span><div class="pad"><span class="badge">${i.cat}</span><h3>${esc(i.name)}</h3><p class="desc">${esc(i.desc)}</p><div class="row"><span class="price">${euro(i.price)}</span>${stepper(i)}</div></div></article>`}
 let activeCat='Tutte';
-function renderMenu(){const el=$('#menuGrid');if(!el)return;const list=MENU.filter(i=>activeCat==='Tutte'||i.cat===activeCat);el.innerHTML=list.map(card).join('')}
+function renderMenu(){const el=$('#menuGrid');if(!el)return;const q=($('#search')?.value||'').toLowerCase();const list=MENU.filter(i=>(activeCat==='Tutte'||i.cat===activeCat)&&(!q||(i.name+' '+i.desc+' '+i.cat).toLowerCase().includes(q)));el.innerHTML=list.map(card).join('')}
 function renderFeatured(){const el=$('#featured');if(el)el.innerHTML=[MENU[12],MENU[13],MENU[20]].map(card).join('')}
 function renderOrder(){const el=$('#orderLines');if(!el)return;const items=MENU.filter(i=>cart[i.id]);el.innerHTML=items.length?items.map(i=>`<div class="line"><span><b>${esc(i.name)}</b><br>${stepper(i)}</span><b>${euro(i.price*cart[i.id])}</b></div>`).join(''):'<p class="muted">Il carrello è vuoto. Scegli qualcosa dal menu.</p>';const tot=items.reduce((a,i)=>a+i.price*cart[i.id],0);$('#orderTotal').textContent=euro(tot)}
 function sendOrder(e){e.preventDefault();const items=MENU.filter(i=>cart[i.id]);if(!items.length)return alert('Carrello vuoto');const f=new FormData(e.target);const tot=items.reduce((a,i)=>a+i.price*cart[i.id],0);const txt=`Ciao Specialità del Salento! Vorrei ordinare:\n`+items.map(i=>`${cart[i.id]} x ${i.name} — ${euro(i.price*cart[i.id])}`).join('\n')+`\nTotale: ${euro(tot)}\nNome: ${f.get('nome')}\nModalità: ${f.get('modo')}\nNote: ${f.get('note')||'-'}`;open('https://wa.me/'+OBIS_CONFIG.WHATSAPP+'?text='+encodeURIComponent(txt),'_blank')}
@@ -35,3 +35,5 @@ function initChrome(){const page=document.body.dataset.page;document.body.insert
  saveCart();renderOpen();setInterval(renderOpen,30000)}
 document.addEventListener('DOMContentLoaded',()=>{initChrome();renderFeatured();renderMenu();renderOrder();
  $$('.cat').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;$$('.cat').forEach(x=>x.classList.toggle('active',x===b));renderMenu()})});
+
+document.addEventListener('input',e=>{if(e.target.id==='search')renderMenu()});
