@@ -19,3 +19,8 @@ footer{text-align:center;padding:38px 20px 120px;color:#607078}.powered{height:3
 .back-top{left:18px!important;right:auto!important}
 .backtop{left:18px!important;right:auto!important;display:flex!important}
 .backtop{right:18px!important;left:auto!important}
+footer .powered{height:44px;margin-top:16px;filter:contrast(1.15) saturate(1.1)}
+.chat .powered{height:32px}
+footer{padding:20px 20px 86px!important}
+footer .powered{height:28px!important;margin-top:8px!important}
+.chat .powered{height:24px!important}
